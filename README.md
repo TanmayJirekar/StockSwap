@@ -1,35 +1,146 @@
-# StockSwap
+# StockSwap - B2B Dead Stock Exchange Platform
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
+A modern full-stack application for buying, selling, and exchanging dead stock between businesses. Built with Next.js 16, Supabase, and Tailwind CSS.
 
-## Built with v0
+## Features
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+✨ **Core Features**
+- User authentication (email/password via Supabase)
+- Product listings with search and filtering
+- Create and manage product listings
+- Direct messaging between buyers and sellers
+- Transaction management system
+- User profiles with company information
+- Real-time database with Row Level Security
 
-[Continue working on v0 →](https://v0.app/chat/projects/prj_zkM1f6RPx5EX4KXH1d4k0lOGFnKg)
+## Tech Stack
 
-## Getting Started
+- **Frontend**: Next.js 16 with App Router, React 19
+- **Styling**: Tailwind CSS + shadcn/ui components
+- **Database**: Supabase (PostgreSQL)
+- **Authentication**: Supabase Auth
+- **Storage**: Vercel Blob (for images)
+- **Deployment**: Vercel
 
-First, run the development server:
+## Quick Start
 
+### Prerequisites
+- Node.js 18+ and pnpm (or npm/yarn)
+- Supabase project with API keys
+- GitHub account (for deployment)
+
+### Local Development
+
+1. **Clone and install dependencies**:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/yourusername/StockSwap.git
+cd StockSwap
+pnpm install
+```
+
+2. **Set up environment variables**:
+```bash
+cp .env.local.example .env.local
+# Edit .env.local and add your Supabase credentials
+```
+
+3. **Run the development server**:
+```bash
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) and navigate to `/auth/login`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Default Test Flow
+1. Click "Sign up" to create a test account
+2. Confirm email if required
+3. Browse existing products or create new listings
+4. Try messaging other users
+5. Complete transactions
+
+## Deployment
+
+### Deploy to Vercel
+
+See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for detailed step-by-step instructions including:
+- Setting up private GitHub repository
+- Connecting to Vercel
+- Configuring Supabase variables
+- Enabling automatic deployments
+
+**Quick Deploy** (if already connected):
+```bash
+git push origin main
+# Vercel automatically deploys the latest changes
+```
+
+## Project Structure
+
+```
+StockSwap/
+├── app/
+│   ├── auth/                 # Authentication pages (login, signup, callback)
+│   ├── dashboard/            # Protected dashboard routes
+│   │   ├── products/        # Product browsing and details
+│   │   ├── sell/            # Sell/list new products
+│   │   ├── messages/        # Direct messaging
+│   │   └── profile/         # User profile management
+│   └── page.tsx             # Root redirect page
+├── lib/
+│   ├── supabase/           # Supabase client setup and utilities
+│   └── ...
+├── components/
+│   └── ui/                 # shadcn/ui component library
+├── middleware.ts           # Auth middleware for protected routes
+└── DEPLOYMENT_GUIDE.md     # Comprehensive deployment instructions
+```
+
+## Database Schema
+
+The application uses PostgreSQL with these core tables:
+- **profiles**: User profiles and roles
+- **products**: Product listings
+- **product_images**: Images for products
+- **transactions**: Purchase/exchange transactions
+- **conversations**: Direct messaging conversations
+- **messages**: Individual messages
+- **companies**: Business information
+- **categories**: Product categories
+
+All tables have Row Level Security (RLS) enabled for data protection.
+
+## Environment Variables
+
+Required variables for production:
+```
+NEXT_PUBLIC_SUPABASE_URL=           # Your Supabase project URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY=      # Your Supabase anon key
+NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL=  # Redirect URL for auth
+```
+
+Optional variables:
+```
+BLOB_READ_WRITE_TOKEN=              # For Vercel Blob image storage
+```
+
+See `.env.local.example` for detailed descriptions.
+
+## Built with v0
+
+This project was bootstrapped and is actively developed with [v0](https://v0.app).
 
 ## Learn More
 
-To learn more, take a look at the following resources:
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Supabase Documentation](https://supabase.io/docs)
+- [Tailwind CSS](https://tailwindcss.com)
+- [shadcn/ui Components](https://ui.shadcn.com)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+## License
 
-<a href="https://v0.app/chat/api/kiro/clone/TanmayJirekar/StockSwap" alt="Open in Kiro"><img src="https://pdgvvgmkdvyeydso.public.blob.vercel-storage.com/open%20in%20kiro.svg?sanitize=true" /></a>
+MIT
+
+## Support
+
+For deployment issues, see [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md).
+For questions about the application, check the project structure above.
