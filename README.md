@@ -1,146 +1,110 @@
 # StockSwap - B2B Dead Stock Exchange Platform
 
-A modern full-stack application for buying, selling, and exchanging dead stock between businesses. Built with Next.js 16, Supabase, and Tailwind CSS.
+A simple, easy-to-deploy B2B dead stock exchange platform built with **Streamlit** and **SQLite**. Buy, sell, and exchange dead stock with other businesses.
 
 ## Features
 
-✨ **Core Features**
-- User authentication (email/password via Supabase)
-- Product listings with search and filtering
-- Create and manage product listings
-- Direct messaging between buyers and sellers
-- Transaction management system
-- User profiles with company information
-- Real-time database with Row Level Security
+- 👤 **User Authentication** - Secure signup/login with password hashing
+- 📦 **Product Listings** - Browse, search, and filter dead stock products
+- 🛒 **Sell Products** - List new products with price, quantity, and condition
+- 💬 **Direct Messaging** - Chat with buyers and sellers
+- 📊 **Inventory Management** - Track your own products
+- 👥 **User Profiles** - Company info and contact details
 
 ## Tech Stack
 
-- **Frontend**: Next.js 16 with App Router, React 19
-- **Styling**: Tailwind CSS + shadcn/ui components
-- **Database**: Supabase (PostgreSQL)
-- **Authentication**: Supabase Auth
-- **Storage**: Vercel Blob (for images)
-- **Deployment**: Vercel
+- **Frontend**: Streamlit (Python)
+- **Database**: SQLite (embedded)
+- **ORM**: SQLAlchemy
+- **Security**: bcrypt password hashing
+- **Deployment**: Streamlit Cloud (free)
 
-## Quick Start
+## Quick Start - Local Development
 
-### Prerequisites
-- Node.js 18+ and pnpm (or npm/yarn)
-- Supabase project with API keys
-- GitHub account (for deployment)
-
-### Local Development
-
-1. **Clone and install dependencies**:
+### 1. Install Dependencies
 ```bash
-git clone https://github.com/yourusername/StockSwap.git
-cd StockSwap
-pnpm install
+pip install -r requirements.txt
 ```
 
-2. **Set up environment variables**:
+### 2. Run the App
 ```bash
-cp .env.local.example .env.local
-# Edit .env.local and add your Supabase credentials
+streamlit run app.py
 ```
 
-3. **Run the development server**:
-```bash
-pnpm dev
-```
+Open your browser to `http://localhost:8501`
 
-Open [http://localhost:3000](http://localhost:3000) and navigate to `/auth/login`
+### 3. Test the App
+- Sign up with any email and password
+- Browse products or create new listings
+- Try messaging other users
 
-### Default Test Flow
-1. Click "Sign up" to create a test account
-2. Confirm email if required
-3. Browse existing products or create new listings
-4. Try messaging other users
-5. Complete transactions
+## Deploy to Streamlit Cloud
 
-## Deployment
+### 1. Go to Streamlit Cloud
+Visit: https://streamlit.io/cloud
 
-### Deploy to Vercel
+### 2. Click "New app"
+- Sign in with GitHub
+- Select repository: **TanmayJirekar/StockSwap**
+- Select main file: **app.py**
 
-See [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md) for detailed step-by-step instructions including:
-- Setting up private GitHub repository
-- Connecting to Vercel
-- Configuring Supabase variables
-- Enabling automatic deployments
-
-**Quick Deploy** (if already connected):
-```bash
-git push origin main
-# Vercel automatically deploys the latest changes
-```
+### 3. Click "Deploy!"
+Your app will be live in 2-5 minutes at: `https://YOUR-USERNAME-stockswap.streamlit.app`
 
 ## Project Structure
 
 ```
 StockSwap/
-├── app/
-│   ├── auth/                 # Authentication pages (login, signup, callback)
-│   ├── dashboard/            # Protected dashboard routes
-│   │   ├── products/        # Product browsing and details
-│   │   ├── sell/            # Sell/list new products
-│   │   ├── messages/        # Direct messaging
-│   │   └── profile/         # User profile management
-│   └── page.tsx             # Root redirect page
-├── lib/
-│   ├── supabase/           # Supabase client setup and utilities
-│   └── ...
-├── components/
-│   └── ui/                 # shadcn/ui component library
-├── middleware.ts           # Auth middleware for protected routes
-└── DEPLOYMENT_GUIDE.md     # Comprehensive deployment instructions
+├── app.py                 # Main app entry point
+├── pages/                 # Multi-page app
+│   ├── 1_login.py
+│   ├── 2_browse_products.py
+│   ├── 3_sell_product.py
+│   ├── 4_messages.py
+│   ├── 5_profile.py
+│   └── 6_my_products.py
+├── database/              # Database models and queries
+│   ├── models.py
+│   ├── db.py
+│   └── queries.py
+├── auth/                  # Authentication
+│   └── auth.py
+├── requirements.txt       # Python dependencies
+├── .streamlit/
+│   └── config.toml       # Streamlit configuration
+└── README.md
 ```
 
-## Database Schema
+## Database
 
-The application uses PostgreSQL with these core tables:
-- **profiles**: User profiles and roles
-- **products**: Product listings
-- **product_images**: Images for products
-- **transactions**: Purchase/exchange transactions
-- **conversations**: Direct messaging conversations
-- **messages**: Individual messages
-- **companies**: Business information
-- **categories**: Product categories
+StockSwap uses SQLite with these tables:
+- **users** - User accounts
+- **products** - Product listings
+- **transactions** - Purchases/exchanges
+- **conversations** - Message threads
+- **messages** - Individual messages
 
-All tables have Row Level Security (RLS) enabled for data protection.
+Database is auto-created on first run as `stockswap.db`
 
-## Environment Variables
+## Troubleshooting
 
-Required variables for production:
-```
-NEXT_PUBLIC_SUPABASE_URL=           # Your Supabase project URL
-NEXT_PUBLIC_SUPABASE_ANON_KEY=      # Your Supabase anon key
-NEXT_PUBLIC_DEV_SUPABASE_REDIRECT_URL=  # Redirect URL for auth
-```
+**App won't start?**
+- Make sure all dependencies are installed: `pip install -r requirements.txt`
+- Delete `stockswap.db` and restart
 
-Optional variables:
-```
-BLOB_READ_WRITE_TOKEN=              # For Vercel Blob image storage
-```
+**Streamlit Cloud deployment fails?**
+- Check requirements.txt has all dependencies
+- Make sure app.py exists in root directory
+- Check build logs on Streamlit Cloud dashboard
 
-See `.env.local.example` for detailed descriptions.
+**Can't login?**
+- Make sure you created an account first (click "Sign up")
+- Default database has no users - you must create one
 
-## Built with v0
+## Support
 
-This project was bootstrapped and is actively developed with [v0](https://v0.app).
-
-## Learn More
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Supabase Documentation](https://supabase.io/docs)
-- [Tailwind CSS](https://tailwindcss.com)
-- [shadcn/ui Components](https://ui.shadcn.com)
+For deployment help, see: **STREAMLIT_DEPLOYMENT.md**
 
 ## License
 
 MIT
-
-## Support
-
-For deployment issues, see [DEPLOYMENT_GUIDE.md](./DEPLOYMENT_GUIDE.md).
-For questions about the application, check the project structure above.
